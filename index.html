@@ -17,6 +17,10 @@
   <!-- Метка .js до первой отрисовки: элементы с data-reveal скрыты сразу, без мигания.
        Если main.js не запустится за 3 с, метка снимается и всё видно без анимации. -->
   <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.revealReady)document.documentElement.classList.remove('js')},3000)</script>
+  <!-- Телефоны: высота экрана (--screen-h) фиксируется при открытии и меняется только
+       при повороте. Во встроенных браузерах (Telegram и др.) окно меняет высоту при
+       прокрутке, и без этого фото первого экрана и пазлы меняли размер на ходу. -->
+  <script>(function(){if(!matchMedia('(pointer: coarse)').matches)return;var r=document.documentElement,w=0;function set(){if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--screen-h',innerHeight+'px')}set();addEventListener('resize',set)})()</script>
   <link rel="stylesheet" href="/src/styles.css">
   <script type="module" src="/src/main.js"></script>
   <!-- Шрифты первого экрана: качаются сразу, параллельно со стилями, а не после них -->
@@ -327,7 +331,7 @@
     <div class="container reviews__inner">
       <h2 class="h2 reviews__title" data-reveal id="reviews-title">Отзывы учеников</h2>
       <!-- Реальные отзывы (Авито, Telegram), сокращены до размера карточки.
-           Аватары вырезаны из скриншотов отзывов. [НУЖНО ОТ КЛИЕНТА: имя автора пятого отзыва] -->
+           Аватары вырезаны из скриншотов отзывов. -->
       <div class="slider" data-slider>
         <ul class="slider__track reviews__track" data-reveal="stagger" data-slider-track tabindex="0" aria-label="Отзывы учеников, прокручиваются по горизонтали">
           <li class="review">
@@ -348,7 +352,11 @@
           </li>
           <li class="review">
             <blockquote class="review__text"><p>Я приходила с дикой неуверенностью в себе. Курс помог понять, что у меня есть свой, по-особенному звучащий голос.</p></blockquote>
-            <p class="review__author"><img class="review__avatar" src="/photos/reviews/review-5.jpg" alt="" width="52" height="52" loading="lazy"><span class="review__name">[НУЖНО ОТ КЛИЕНТА: имя]</span></p>
+            <p class="review__author"><img class="review__avatar" src="/photos/reviews/review-5.jpg" alt="" width="52" height="52" loading="lazy"><span class="review__name">Екатерина</span></p>
+          </li>
+          <li class="review">
+            <blockquote class="review__text"><p>Занятия по постановке голоса и речи проходили онлайн. Время выбирали удобное для всех. Благодарю Арину за ценные советы и полезные упражнения. Прогресс очень заметен 👌</p></blockquote>
+            <p class="review__author"><span class="review__avatar review__avatar--letter" aria-hidden="true">Н</span><span class="review__name">Никита</span></p>
           </li>
         </ul>
         <div class="slider__controls">

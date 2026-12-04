@@ -14,6 +14,10 @@
   <!-- Метка .js до первой отрисовки: элементы с data-reveal скрыты сразу, без мигания.
        Если main.js не запустится за 3 с, метка снимается и всё видно без анимации. -->
   <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.revealReady)document.documentElement.classList.remove('js')},3000)</script>
+  <!-- Телефоны: высота экрана (--screen-h) фиксируется при открытии и меняется только
+       при повороте. Во встроенных браузерах (Telegram и др.) окно меняет высоту при
+       прокрутке, и без этого фото первого экрана и пазлы меняли размер на ходу. -->
+  <script>(function(){if(!matchMedia('(pointer: coarse)').matches)return;var r=document.documentElement,w=0;function set(){if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--screen-h',innerHeight+'px')}set();addEventListener('resize',set)})()</script>
   <link rel="stylesheet" href="/src/styles.css">
   <script type="module" src="/src/main.js"></script>
   <!-- Шрифты первого экрана: качаются сразу, параллельно со стилями, а не после них -->
