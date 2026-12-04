@@ -470,7 +470,8 @@ button[data-todo] {
   color: var(--c-wine);
 }
 
-.hero__pro {
+.hero__pro,
+.footer__pro {
   color: var(--c-gold-deep);
 }
 

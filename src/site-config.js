@@ -13,10 +13,10 @@ export const site = {
     // Telegram-канал. Ведут «Telegram канал» в контактах и «Telegram» в подвале.
     telegram: 'https://t.me/travelling_voice',
     // Личный чат с Ариной в Telegram (директ). Ведут «Написать в директ»
-    // в контактах и «Записаться» на странице курса (запись — через директ).
+    // в контактах.
     direct: 'https://t.me/arinalyna',
     // Ведёт «Instagram» в подвале.
-    instagram: '', // [НУЖНО ОТ КЛИЕНТА: ссылка на Instagram]
+    instagram: 'https://www.instagram.com/arina_pro_golos/',
   },
 
   // Аудио для блока «Послушайте мой голос» (mp3 или m4a).
@@ -34,11 +34,11 @@ export const site = {
 
   // Цены форматов — от клиента. more — куда ведёт кнопка «Подробнее».
   formats: {
-    consultation: { price: '2 500 ₽', more: '' }, // [НУЖНО ОТ КЛИЕНТА: куда ведёт «Подробнее»]
-    sessions: { online: '3 000 ₽', studio: '4 000 ₽', more: '' }, // [НУЖНО ОТ КЛИЕНТА: куда ведёт «Подробнее»]
-    basic: { online: '11 000 ₽', studio: '15 000 ₽', more: '' }, // [НУЖНО ОТ КЛИЕНТА: куда ведёт «Подробнее»]
-    intensive: { price: '30 000 ₽', more: '' }, // [НУЖНО ОТ КЛИЕНТА: куда ведёт «Подробнее»]
-    premium: { price: '55 000 ₽', more: '' }, // [НУЖНО ОТ КЛИЕНТА: куда ведёт «Подробнее»]
+    consultation: { price: '2 500 ₽', more: '#contacts' },
+    sessions: { online: '3 000 ₽', studio: '4 000 ₽', more: '#contacts' },
+    basic: { online: '11 000 ₽', studio: '15 000 ₽', more: '#contacts' },
+    intensive: { price: '30 000 ₽', more: '#contacts' },
+    premium: { price: '55 000 ₽', more: '#contacts' },
   },
 
   course: {
